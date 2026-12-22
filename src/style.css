@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1c2024, #e6e8ea);
+  --muted: light-dark(#5c6670, #9aa4ae);
+  --page: light-dark(#ffffff, #14171a);
+  --panel: light-dark(#f5f6f8, #1d2125);
+  --line: light-dark(#d5d9de, #353b41);
+  --accent: light-dark(#1a5fb4, #8ab8f5);
+  --on-accent: light-dark(#ffffff, #14171a);
+  --error: light-dark(#b3261e, #f2a29c);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 0 1rem 3rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 { margin: 1.5rem 0 1rem; font-size: 1.5rem; overflow-wrap: anywhere; }
+h2 { margin: 2.5rem 0 0.5rem; font-size: 1.15rem; }
+a { color: var(--accent); }
+.brand { color: inherit; font-weight: 600; text-decoration: none; }
+.muted { color: var(--muted); font-size: 0.9rem; font-weight: normal; }
+.error { color: var(--error); }
+
+label { display: block; margin: 1rem 0 0.25rem; font-weight: 500; }
+
+input, textarea, select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+
+textarea { font: 0.9rem/1.5 ui-monospace, monospace; resize: vertical; }
+/* Safari on a phone zooms in on a field with text smaller than 16px. */
+@media (pointer: coarse) { textarea { font-size: 1rem; } }
+select { display: block; max-width: 12rem; }
+
+button, .button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button.quiet { margin: 0; border-color: var(--line); background: none; color: var(--error); }
+
+.pastes { margin: 0; padding: 0; list-style: none; }
+.pastes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.code pre { margin: 0; padding: 0.75rem; overflow-x: auto; font: 0.875rem/1.5 ui-monospace, monospace; }
+.code .numbers {
+  flex: none;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}

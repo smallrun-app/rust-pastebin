@@ -1,0 +1,16 @@
+[package]
+name = "rust-pastebin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["form", "http1", "tokio"] }
+getrandom = "0.4"
+httpdate = "1"
+maud = "0.28"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
