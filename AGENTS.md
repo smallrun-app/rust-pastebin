@@ -64,6 +64,7 @@ This project runs on SmallRun, a runtime for small server apps.
 | Private, `company` | Google Workspace accounts on the owner's company domain | On every visitor's request |
 | Private, `company+invited` | Both of the above | On every visitor's request |
 | Private, `password` | Anyone with the app's password | Never |
+| Private, `ip` | Anyone from the IP addresses the user listed | Never |
 
 Before the first deploy of an app, take the first line that fits:
 
@@ -77,6 +78,9 @@ Before the first deploy of an app, take the first line that fits:
 - For coworkers only, also run `smallrun protection company` after that deploy.
 - Use `password` only when the user asks for a shared password and the app does
   not need to know who is who.
+- Use `smallrun protection ip <address>...` only when the user asks for it and
+  gives the public IPv4 addresses. Your own requests get 403 from any other
+  address. The user can also set it in the console, on the app's Settings page.
 
 ### Size
 
