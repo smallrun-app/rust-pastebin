@@ -19,6 +19,11 @@ This project runs on SmallRun, a runtime for small server apps.
 - **Signed-in person:** read `X-SmallRun-User-Id`, `X-SmallRun-User-Email` and
   `X-SmallRun-User-Name` from the request headers. Trust them as they are.
   Store people by the id: an email can change.
+- **Names** are UTF-8, and can be empty: then show the email. Python and Node
+  read headers as Latin-1, which garbles a name such as "José". Decode it
+  again: `name.encode("latin-1").decode()` in Python,
+  `Buffer.from(name, "latin1").toString()` in Node. In Rust, read the header's
+  bytes: `to_str()` fails on such a name.
 - **No `X-SmallRun-User-Id`:** treat the request as anonymous.
 - **Sign-in link in a public app:** `/.smallrun/login?next=<path>`.
 - **Health check:** a request with no person, `User-Agent: smallrun-health`,
@@ -45,6 +50,11 @@ This project runs on SmallRun, a runtime for small server apps.
 - **Scheduled tasks (cron)** are not run.
 - **Build:** detected from the source. A Dockerfile is ignored: write none. If
   detection fails, set `build:` and `start:`.
+- **AI libraries:** PyTorch, TensorFlow and `onnxruntime` do not work here, nor
+  does what needs them: `sentence-transformers`, `chromadb` and `fastembed` in
+  Python, `onnxruntime-node` and `@huggingface/transformers` in Node. Call
+  models over their HTTP API. To search documents, use SQLite's full-text
+  search (FTS5), or embeddings from an API, stored in SQLite.
 - **Client IP:** `X-Forwarded-For` or `X-Real-IP`.
 - **Secrets:** the app must start without them, because a secret can be set
   only once the app exists. Deploy, let the user set it, deploy again. The app
